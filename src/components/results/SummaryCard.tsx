@@ -1,14 +1,15 @@
 'use client';
 
-import { FileText, Briefcase, User } from 'lucide-react';
+import { FileText, Briefcase, User, Layers } from 'lucide-react';
 
 interface SummaryCardProps {
   summary: string;
   experienceLevel: string;
   targetRoles: string[];
+  detectedDomain: string;
 }
 
-export default function SummaryCard({ summary, experienceLevel, targetRoles }: SummaryCardProps) {
+export default function SummaryCard({ summary, experienceLevel, targetRoles, detectedDomain }: SummaryCardProps) {
   return (
     <div className="glass-card rounded-2xl p-6 h-full">
       <div className="flex items-center gap-2 mb-5">
@@ -19,8 +20,15 @@ export default function SummaryCard({ summary, experienceLevel, targetRoles }: S
       {/* Summary text */}
       <p className="text-slate-400 leading-relaxed text-sm mb-6">{summary}</p>
 
-      {/* Experience level */}
-      <div className="flex flex-wrap gap-4 mb-6">
+      {/* Detected domain + Experience level */}
+      <div className="flex flex-wrap gap-3 mb-6">
+        <div className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-accent-500/10 border border-accent-500/20">
+          <Layers className="w-4 h-4 text-accent-400" />
+          <div>
+            <p className="text-slate-500 text-xs">Detected Domain</p>
+            <p className="text-white text-sm font-semibold">{detectedDomain}</p>
+          </div>
+        </div>
         <div className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-brand-500/10 border border-brand-500/20">
           <User className="w-4 h-4 text-brand-400" />
           <div>

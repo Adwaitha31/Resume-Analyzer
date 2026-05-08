@@ -12,9 +12,9 @@ interface ATSScoreCardProps {
 const breakdownLabels: Record<keyof ATSBreakdown, string> = {
   keywordOptimization: 'Keyword Optimization',
   skillsSection: 'Skills Section',
-  projectDescriptions: 'Project Descriptions',
+  achievementsImpact: 'Achievements & Impact',
   resumeStructure: 'Resume Structure',
-  technicalRelevance: 'Technical Relevance',
+  domainRelevance: 'Domain Relevance',
 };
 
 function getScoreColor(score: number) {

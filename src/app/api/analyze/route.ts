@@ -58,9 +58,28 @@ ADDITIONALLY, since a job description is provided, include a "jobMatch" field in
 Do NOT include a "jobMatch" field since no job description was provided.
 `;
 
-  return `You are an expert technical recruiter and ATS (Applicant Tracking System) specialist with 15+ years of experience reviewing software engineering resumes.
+  return `You are a world-class career expert and ATS (Applicant Tracking System) specialist with 15+ years of experience reviewing resumes across ALL industries and professions — including Technology, Marketing, Finance, Human Resources, Design, Sales, Healthcare, Law, Education, Operations, and more.
 
-Analyze the following resume text thoroughly and return a structured JSON response. Be specific, honest, and actionable.
+STEP 1 — DETECT THE DOMAIN:
+Read the resume and identify the candidate's primary professional domain. Examples:
+- "Software Engineering & Technology"
+- "Marketing & Digital Marketing"
+- "Finance & Accounting"
+- "Human Resources & Recruitment"
+- "Design & Creative"
+- "Sales & Business Development"
+- "Healthcare & Medicine"
+- "Legal & Compliance"
+- "Education & Academia"
+- "Operations & Supply Chain"
+- "Data Science & Analytics"
+Use the most specific label that fits. If mixed, pick the dominant one.
+
+STEP 2 — ADOPT THE RIGHT EXPERT PERSONA:
+Reason as a senior recruiter who specializes in the detected domain. Apply domain-appropriate standards.
+
+STEP 3 — EVALUATE THE RESUME:
+Analyze the following resume thoroughly and return a structured JSON response.
 
 RESUME TEXT:
 """
@@ -70,44 +89,47 @@ ${jdSection}
 Return ONLY a valid JSON object with this exact structure (no markdown, no explanation, no code blocks):
 {
   "candidateName": "Full name from resume, or 'Not Found' if missing",
-  "overallSummary": "2-3 sentence professional summary of this candidate",
+  "detectedDomain": "The domain you identified, e.g. 'Marketing & Digital Marketing'",
+  "overallSummary": "2-3 sentence professional summary tailored to the candidate's specific domain",
   "atsScore": <integer 0-100>,
   "atsBreakdown": {
-    "keywordOptimization": <integer 0-100>,
-    "skillsSection": <integer 0-100>,
-    "projectDescriptions": <integer 0-100>,
-    "resumeStructure": <integer 0-100>,
-    "technicalRelevance": <integer 0-100>
+    "keywordOptimization": <integer 0-100, presence of domain-relevant keywords>,
+    "skillsSection": <integer 0-100, how well skills are listed for this domain>,
+    "achievementsImpact": <integer 0-100, are achievements quantified with metrics and results?>,
+    "resumeStructure": <integer 0-100, formatting and section organization>,
+    "domainRelevance": <integer 0-100, how relevant the overall profile is to the detected domain>
   },
   "strengths": [
-    "Specific strength 1 with detail",
-    "Specific strength 2 with detail",
-    "Specific strength 3 with detail",
-    "Specific strength 4 with detail"
+    "Specific strength 1 relevant to their domain",
+    "Specific strength 2 relevant to their domain",
+    "Specific strength 3 relevant to their domain",
+    "Specific strength 4 relevant to their domain"
   ],
   "weaknesses": [
-    "Specific weakness 1 with context",
+    "Specific weakness 1 with context for their domain",
     "Specific weakness 2 with context",
     "Specific weakness 3 with context"
   ],
   "missingSkills": [
-    { "category": "Cloud & DevOps", "skills": ["AWS", "Docker", "Kubernetes"] },
-    { "category": "Backend & Databases", "skills": ["PostgreSQL", "Redis"] },
-    { "category": "Testing & Quality", "skills": ["Jest", "Cypress"] }
+    { "category": "<Domain-appropriate category, e.g. CRM Tools for Sales, Analytics for Marketing>", "skills": ["skill1", "skill2", "skill3"] },
+    { "category": "<Domain-appropriate category>", "skills": ["skill1", "skill2"] },
+    { "category": "<Domain-appropriate category>", "skills": ["skill1", "skill2"] }
   ],
   "improvements": [
-    { "section": "Work Experience", "suggestion": "Quantify achievements with metrics", "priority": "high" },
-    { "section": "Skills Section", "suggestion": "Group skills by category for better ATS parsing", "priority": "medium" }
+    { "section": "Work Experience", "suggestion": "Quantify achievements with domain-relevant metrics (e.g. revenue grown, leads generated, cases resolved)", "priority": "high" },
+    { "section": "Skills Section", "suggestion": "Domain-specific improvement tip", "priority": "medium" }
   ],
-  "detectedSkills": ["List", "of", "all", "technical", "skills", "found"],
+  "detectedSkills": ["All", "relevant", "skills", "tools", "and", "competencies", "found"],
   "experienceLevel": "Fresher | Junior (0-2 years) | Mid-Level (2-5 years) | Senior (5+ years)",
-  "targetRoles": ["Most suitable role 1", "Most suitable role 2", "Most suitable role 3"]
+  "targetRoles": ["Most suitable role 1 in their domain", "Most suitable role 2", "Most suitable role 3"]
 }
 ${jdInstructions}
 IMPORTANT RULES:
-- ATS score must reflect real ATS software behavior
+- detectedDomain MUST reflect the actual field — NEVER default to software engineering for a non-tech resume
+- missingSkills MUST be domain-specific — do NOT suggest AWS/Docker for Marketing/HR/Finance resumes
+- achievementsImpact applies to ALL domains — check if the candidate quantifies results with numbers
+- ATS score must reflect real ATS software behavior for that specific domain
 - Be specific and constructive, not generic
-- improvements must be concrete and actionable
 - Return ONLY the JSON, nothing else`;
 }
 

@@ -1,6 +1,7 @@
 export interface AnalysisResult {
   candidateName: string;
   overallSummary: string;
+  detectedDomain: string;
   atsScore: number;
   atsBreakdown: ATSBreakdown;
   strengths: string[];
@@ -16,9 +17,9 @@ export interface AnalysisResult {
 export interface ATSBreakdown {
   keywordOptimization: number;
   skillsSection: number;
-  projectDescriptions: number;
+  achievementsImpact: number;
   resumeStructure: number;
-  technicalRelevance: number;
+  domainRelevance: number;
 }
 
 export interface SkillCategory {
